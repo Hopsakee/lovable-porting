@@ -169,6 +169,34 @@ was decided about each, see [`PORT-SCOPE.md`](PORT-SCOPE.md).
   list of paths. The list misses deep links that `try_files` answers with
   `index.html`.
 
+## Adding server storage to a browser-only app — VERIFIED (keybind, live 2026-12-22)
+
+For an app that keeps its data in localStorage and should work the same on every
+device. The React app stays; a small Python API (Starlette + fastlite, one SQLite
+file) is added next to it. Copy from `keybind`: `api/`, `src/lib/sync.ts`.
+
+- **Gate only `/api/*`, not the app**, when it should also work without an
+  account. The app opens for everyone and saves in the browser; signing in adds
+  the server copy. `import authelia_forward_auth` goes inside `handle /api/*`.
+- **FastHTML does not fit an app that must work offline.** It builds its pages on
+  the server. Keep the client and put Python behind the API.
+- **Save the whole set with a revision number**, and refuse a save based on an
+  older one (409). Then the user chooses. Without it, the second device silently
+  overwrites the first.
+- **The service worker answers page loads, so an expired login never shows on a
+  page.** Fetch with `redirect: 'manual'` and treat an opaque redirect as signed
+  out. Give the login its own address under `/api/`, outside the worker's
+  `navigateFallback`.
+- **fastlite:** files always open in WAL mode, also with `wal=False`, so never
+  copy the `.db` alone, and delete `-wal` and `-shm` before a restore. `upsert()`
+  silently skips a row when the table has other not-null columns.
+- **Backup:** `serialize()` through `docker exec`, an integrity check, and a new
+  file only when something changed. Then keep a number of versions, not a number
+  of days: an age limit ends up deleting the only copy.
+- **The deploy script adds the cron line and creates what it needs**, folders and
+  generated secrets included. A step that lives in someone's memory is gone after
+  a rebuild.
+
 ## Verifying a Tier-B port without touching real data
 - VERIFIED (jonkies-tody): an app's whole migration chain can be replayed
   against a throwaway `postgres:15-alpine` container in the sandbox, which
@@ -644,9 +672,9 @@ When the real cutover confirms or contradicts a line, update it.
   of the Dockerfile; never put it in the real one.
 
 ## Not yet answered
-- SQLite backup routine on the box. **No longer blocking jonkies-tody** — that
-  app's backend decision landed on Postgres. Still open for any app that ends
-  up on SQLite.
+- ~~SQLite backup routine on the box.~~ **Answered by keybind**, see "Adding server
+  storage to a browser-only app". The restore is rehearsed with test data, not yet
+  with a snapshot from the box.
 - Whether one SQLite file can safely serve more than one container. Same
   status: not blocking jonkies-tody any more.
 - ~~Whether a `pg_dump` snapshot routine with a tested restore is what Jelle
