@@ -148,6 +148,27 @@ was decided about each, see [`PORT-SCOPE.md`](PORT-SCOPE.md).
   the app ships no `.wasm` file, so this was never actually exercised
   end-to-end. Verify for real on the first app that has one.
 
+- VERIFIED (keybind): **a `package-lock.json` can point at Lovable's private
+  mirror**, and then `npm ci` hangs rather than fails. Check with
+  `grep -c pkg.dev package-lock.json`. Fix the URLs instead of re-resolving; the
+  integrity hashes are unchanged:
+  `sed -i 's#https://europe-west1-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache/#https://registry.npmjs.org/#' package-lock.json`
+
+## Static apps with data in the browser — VERIFIED in a browser, before cutover (keybind)
+
+- **localStorage belongs to the address.** No database does not mean no data to
+  move: the ported app starts empty on its new hostname. `grep -rn
+  "localStorage\|persist(" src` on every static app.
+- **Rehearse the app's own export and import, old build to new build, before
+  trusting it.** keybind's import escaped names, rejected long notes and
+  restored deleted items. Only the importing side needs fixing, and that is the
+  new build. Compare the state after import with the file, not the screen.
+- The cutover is per browser: export in each one in use, and import before
+  entering anything new, because import replaces.
+- For cache headers prefer `@nocache not path /assets/* /workbox-*.js` over a
+  list of paths. The list misses deep links that `try_files` answers with
+  `index.html`.
+
 ## Verifying a Tier-B port without touching real data
 - VERIFIED (jonkies-tody): an app's whole migration chain can be replayed
   against a throwaway `postgres:15-alpine` container in the sandbox, which
