@@ -9,14 +9,14 @@ Last updated **2026-12-22** (Game Key Hub status); the list is from Jelle, 2026-
 
 ## The list — 14 to port
 
-Three are live on the box. Eleven remain. The Lovable project id is the stable
+Four are live on the box. Ten remain. The Lovable project id is the stable
 identifier; see the open item at the bottom about GitHub repositories.
 
 | # | App | Lovable project | Status |
 |---|---|---|---|
 | 1 | [My Project Hub](https://lovable.dev/projects/b05e5e82-827d-45e6-b814-5d7282c8465f) | `b05e5e82` | **built and rehearsed, awaiting cutover** → `projecthub.hopsakee.top` (2026-10-03); Jelle uses it every day |
 | 2 | [Minecraft Mob Maker](https://lovable.dev/projects/f56c2960-fe04-493a-9dcc-ec14f26ae474) | `f56c2960` | to port |
-| 3 | [Game Key Hub](https://lovable.dev/projects/3aa4635e-2afb-4464-82e3-f453cbd29965) | `3aa4635e` | **built and tested, awaiting cutover** → `keybind.hopsakee.top` (2026-12-22) |
+| 3 | [Game Key Hub](https://lovable.dev/projects/3aa4635e-2afb-4464-82e3-f453cbd29965) | `3aa4635e` | **done, live** → `keybind.hopsakee.top` (2026-12-22); storage in SQLite after signing in |
 | 4 | [Learn systems and architecture](https://lovable.dev/projects/dbd40690-40b2-452c-bc9c-5a21b3b4feb8) | `dbd40690` | to port |
 | 5 | [Carlijn's stappenmaker](https://lovable.dev/projects/90c4b9b6-b8f2-4ede-8ceb-fda9fe5e43cc) | `90c4b9b6` | to port |
 | 6 | [Style Shopper Pro](https://lovable.dev/projects/a2d1abf2-204b-4c9a-b025-9b2109462977) | `a2d1abf2` | to port |

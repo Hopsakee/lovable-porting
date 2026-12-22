@@ -2,7 +2,7 @@
 
 Date: 2026-12-22
 Ported by: Claude Code on the web
-Tier: static
+Tier: static, then storage in SQLite the same day
 
 ## What I assumed that was wrong
 
@@ -55,4 +55,15 @@ None.
 
 ## What only showed up on the real server
 
-(Jelle fills this in after deploying. Leave empty.)
+- **"All apps are down" was the firewall, not the deploy.** Every container was up.
+  A timeout, rather than an error page, on every site at once means the traffic
+  does not arrive: check the firewall before the containers.
+- **A new site needs its first certificate, the old sites already have one.** With
+  ports 80 and 443 not open to everyone, Let's Encrypt cannot reach the server:
+  the old sites work and only the new one fails. The old ones would follow later,
+  because they cannot renew.
+- **The backup script could not create its folder.** The deploy had made the parent
+  with sudo, so it belonged to root. The rehearsal ran in a folder the tester
+  owned, and could not show this.
+- The images built and started on the first deploy, although they had never been
+  built before.
