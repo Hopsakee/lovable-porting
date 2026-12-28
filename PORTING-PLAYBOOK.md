@@ -202,10 +202,14 @@ file) is added next to it. Copy from `keybind`: `api/`, `src/lib/sync.ts`.
 An alternative to Path C for a small app with few users: one container, one file, no Postgres, PostgREST or
 token shim. The price is that every screen is rebuilt, so **ask first**. An app that must work offline does not fit.
 
-- **Import straight from Lovable's backup.** `pg_restore --data-only --schema=public -f - < file` needs no
-  database and prints plain `COPY` blocks, which a short script can read. Undo the escapes (`\N`, `\t`,
-  `\\`), refuse input that stops halfway, refuse a database that already has data, and save everything or
-  nothing. Compare the result with the source by value, not only by row count.
+- **Import from the CSV export.** Besides the `.backup`, Lovable exports each table as a CSV: separated by `;`,
+  booleans as `true`/`false`, an empty field for null. Put them in one zip with the uploaded files and let the
+  import read that. Pages or double exports merge by `id`. Check that all tables are there: here `user_roles` was
+  missing, so the admins had to be derived. Refuse a database that already has data, save everything or nothing,
+  and compare the result with the source by value.
+- **With only a `.backup`**, `pg_restore --data-only --schema=public -f - < file` needs no database and prints
+  plain `COPY` blocks that a short script can read (rehearsed with made-up data only).
+- **Names in real data** end in spaces, are email addresses, or are longer than the column. Test the screens with them.
 - **Do not count on the migrations** to rebuild the schema; one column here existed only in the live database.
 - **Prove ported logic against the original.** Run the old TypeScript and the new Python on a few thousand random
   inputs and explain every difference. Here that found a bug in the original.

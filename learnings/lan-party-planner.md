@@ -2,19 +2,22 @@
 
 Date: 2026-12-28
 Ported by: Claude Code on the web
-Tier: rewrite to Python (FastHTML and SQLite), behind Authelia. **Built and rehearsed with made-up data; not
-live yet.**
+Tier: rewrite to Python (FastHTML and SQLite), behind Authelia. **Built and rehearsed with the real export;
+not live yet.**
 
 ## What I assumed that was wrong
 
 - **"The migrations rebuild the live schema."** They do not: a policy uses `profiles.approved`, and no
-  migration creates that column. Replaying them stops there. The import therefore reads the dump, not the
-  migrations.
+  migration creates that column. Replaying them stops there. The import therefore reads the exported data
+  and not the migrations.
 - **"The old app is the specification."** Reading it for the rewrite turned up bugs that a straight port would
   have carried over. "Won't play" ended in an error after the old preferences had been deleted. The profile
   policy let every user approve themselves. The optimizer could put one player in two groups.
 - **"The picture lookup only needs its edge function replaced."** The service it calls (RAWG) now wants an API
   key on every request, and the function sends none. It was dropped.
+
+- **"The export will be a `.backup`."** It came as one CSV per table, so the import was written twice. Ask for the
+  export before writing the import.
 
 ## Where the iterations went
 
