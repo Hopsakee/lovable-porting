@@ -1,0 +1,44 @@
+# Port learnings — lan-party-planner (Lan Party Planner)
+
+Date: 2026-12-28
+Ported by: Claude Code on the web
+Tier: rewrite to Python (FastHTML and SQLite), behind Authelia. **Built and rehearsed with made-up data; not
+live yet.**
+
+## What I assumed that was wrong
+
+- **"The migrations rebuild the live schema."** They do not: a policy uses `profiles.approved`, and no
+  migration creates that column. Replaying them stops there. The import therefore reads the dump, not the
+  migrations.
+- **"The old app is the specification."** Reading it for the rewrite turned up bugs that a straight port would
+  have carried over. "Won't play" ended in an error after the old preferences had been deleted. The profile
+  policy let every user approve themselves. The optimizer could put one player in two groups.
+- **"The picture lookup only needs its edge function replaced."** The service it calls (RAWG) now wants an API
+  key on every request, and the function sends none. It was dropped.
+
+## Where the iterations went
+
+1. The preference sliders. Dividing points gives fractions. Rounding only when saving broke as soon as a game
+   with a fraction was locked. Now everything is rounded when a change is finished, not during a drag.
+2. Testing through the sandbox's proxy: `curl` needs `--noproxy '*'` for localhost, and Chromium must start
+   without the proxy variables.
+
+## Gotchas discovered
+
+- A forged `Remote-User` or `Remote-Groups` header must be refused. Test that through the real Caddyfile, with a
+  small server that stands in for Authelia.
+- Whether the server allows a change must not depend on what the page shows: the group check is in one place,
+  before all routes under `/admin`.
+- The 30 unit tests did not find the slider bug. The browser test did.
+
+## What should become a template
+
+- `import_lovable.py`, and the layout of the app: `app.py`, `ui.py`, `store.py`, one small `static/app.js`.
+
+## Proposed playbook edits
+
+Applied: "Rewriting an app to FastHTML and SQLite".
+
+## Open questions for Jelle
+
+None. To do after going live: add what only showed up on the real server.

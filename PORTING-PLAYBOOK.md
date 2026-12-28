@@ -197,6 +197,26 @@ file) is added next to it. Copy from `keybind`: `api/`, `src/lib/sync.ts`.
   generated secrets included. A step that lives in someone's memory is gone after
   a rebuild.
 
+## Rewriting an app to FastHTML and SQLite — rehearsed in a sandbox, not live yet (lan-party-planner, 2026-12-28)
+
+An alternative to Path C for a small app with few users: one container, one file, no Postgres, PostgREST or
+token shim. The price is that every screen is rebuilt, so **ask first**. An app that must work offline does not fit.
+
+- **Import straight from Lovable's backup.** `pg_restore --data-only --schema=public -f - < file` needs no
+  database and prints plain `COPY` blocks, which a short script can read. Undo the escapes (`\N`, `\t`,
+  `\\`), refuse input that stops halfway, refuse a database that already has data, and save everything or
+  nothing. Compare the result with the source by value, not only by row count.
+- **Do not count on the migrations** to rebuild the schema; one column here existed only in the live database.
+- **Prove ported logic against the original.** Run the old TypeScript and the new Python on a few thousand random
+  inputs and explain every difference. Here that found a bug in the original.
+- **Read the old code for bugs before copying its behaviour**, the row-level policies too.
+- **No inline scripts.** Put the JavaScript in one file under `static/`, so the site can have
+  `script-src 'self'`. FastHTML's `Script("...")` and `onclick` do not work then.
+- **The login is Authelia's**: take the user from `Remote-User` and the admin rights from `Remote-Groups`, refuse
+  requests without them, and refuse changes that come from another site (`Sec-Fetch-Site`). Link imported users to
+  their login by name, with a field for the admin where the names differ.
+- **Backup**: as in "Adding server storage" above.
+
 ## Verifying a Tier-B port without touching real data
 - VERIFIED (jonkies-tody): an app's whole migration chain can be replayed
   against a throwaway `postgres:15-alpine` container in the sandbox, which
