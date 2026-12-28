@@ -219,6 +219,9 @@ token shim. The price is that every screen is rebuilt, so **ask first**. An app 
 - **The login is Authelia's**: take the user from `Remote-User` and the admin rights from `Remote-Groups`, refuse
   requests without them, and refuse changes that come from another site (`Sec-Fetch-Site`). Link imported users to
   their login by name, with a field for the admin where the names differ.
+- **FastHTML fills a handler's parameters from cookies before the form.** A cookie from another site on the same
+  domain can so override a form field. An app without cookies: `header_up -Cookie` in its `reverse_proxy`.
+- **Run a security review and a simplify pass before asking for the merge**, not after it.
 - **Backup**: as in "Adding server storage" above.
 
 ## Verifying a Tier-B port without touching real data
