@@ -66,6 +66,19 @@ verification will never catch this — it only fails in a browser.
 If this app does not fit Path C, say so before building anything, and say what
 it needs instead.
 
+If the app is small and has few users, a rewrite to FastHTML with SQLite is the other option (see that section in
+the playbook, and `lan-party-planner`). It means rebuilding every screen, so propose it and let me choose.
+
+## Ask me these before building
+
+Ask them together, once, with your recommendation:
+
+- The web address **and** the name shown in the app. Changing the address later touches Caddy, Authelia, DNS and
+  the docs.
+- Path C or a rewrite, and who may log in: which Authelia group, and who is admin.
+- The Lovable export: all tables, plus the uploaded files. **Write the import for the files I send, and test it with
+  them before go-live.** Their format has differed per app (`.backup` or one CSV per table).
+
 ## What I want from you, in this order
 
 1. **Survey the app first, and report before writing code.** Schema (tables,
@@ -122,6 +135,9 @@ Deploy target: `<SUBDOMAIN>.hopsakee.top`, `<GATED|PUBLIC>`.
   production bugs in the last port were browser-only, and one was hidden for an
   hour by an admin screen that rendered a failed query identically to "nothing
   here". Check that the UI distinguishes *error* from *empty*.
+- **Run `/security-review` and `/simplify` on every branch before you call a pull request ready**, fix what they
+  find, and test again. After the merge it takes a second round of pull requests.
+- **Exported data stays out of every repository**, and names of real people out of docs, tests and commit messages.
 - **If a decision is genuinely open — which is not obvious from the repo —
   stop and ask.** Do not pick one and build silently.
 - **Check whether the repo is still synced with Lovable.** While it is,

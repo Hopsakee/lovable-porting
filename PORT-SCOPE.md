@@ -5,7 +5,7 @@
 sections as history. When the two disagree about *which apps* or *in what
 order*, this file wins. Update it here rather than re-deciding in chat.
 
-Last updated **2026-12-22** (Game Key Hub status); the list is from Jelle, 2026-09-26.
+Last updated **2026-12-28** (Lan Party Planner status); the list is from Jelle, 2026-09-26.
 
 ## The list — 14 to port
 
@@ -21,7 +21,7 @@ identifier; see the open item at the bottom about GitHub repositories.
 | 5 | [Carlijn's stappenmaker](https://lovable.dev/projects/90c4b9b6-b8f2-4ede-8ceb-fda9fe5e43cc) | `90c4b9b6` | to port |
 | 6 | [Style Shopper Pro](https://lovable.dev/projects/a2d1abf2-204b-4c9a-b025-9b2109462977) | `a2d1abf2` | to port |
 | 7 | [Alinea Advies](https://lovable.dev/projects/d0b25f6f-4722-4b6a-aa96-e4789ee9fdc5) | `d0b25f6f` | to port |
-| 8 | [Lan Party Planner](https://lovable.dev/projects/4bcead12-5083-49a2-b81d-ed6cd693ef89) | `4bcead12` | to port |
+| 8 | [Lan Party Planner](https://lovable.dev/projects/4bcead12-5083-49a2-b81d-ed6cd693ef89) | `4bcead12` | **built and rehearsed, awaiting cutover** → `hardeloper-games.hopsakee.top` (2026-12-28); rewritten in FastHTML with SQLite |
 | 9 | [Idee-blaffer](https://lovable.dev/projects/404c386e-0971-46c2-90d1-1de5a1ca909a) | `404c386e` | to port |
 | 10 | [Tweedelezer hulpje](https://lovable.dev/projects/c6598aeb-b483-4b4d-aeae-ee414b230f1b) | `c6598aeb` | to port — **on Google**, see below |
 | 11 | [Scene Weaver](https://lovable.dev/projects/9db3b898-946a-4e5c-8c8d-6f41bfc3ce30) | `9db3b898` | to port |
@@ -85,6 +85,10 @@ one in scope is `c6598aeb`; `tweedelezer-hulpje-azurefoundry` (`3b081154`) is
 a different project and is not in the list. This is a real rewrite of the model
 call, not an env swap, and the Dutch-language output quality needs checking
 before cutting over.
+
+**Lan Party Planner is a rewrite, not a Path C port (2026-12-28).** Everything in FastHTML with
+SQLite through fastlite, and Authelia for the login, with a new group `lanparty` that opens only this app. Sign-up,
+approval and password reset inside the app are gone. See `learnings/lan-party-planner.md`.
 
 **Prompt storage and skill storage are Jelle's research, not ours.** See
 Postponed above.

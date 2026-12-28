@@ -197,6 +197,51 @@ file) is added next to it. Copy from `keybind`: `api/`, `src/lib/sync.ts`.
   generated secrets included. A step that lives in someone's memory is gone after
   a rebuild.
 
+## Rewriting an app to FastHTML and SQLite — rehearsed in a sandbox, not live yet (lan-party-planner, 2026-12-28)
+
+An alternative to Path C for a small app with few users: one container, one file, no Postgres, PostgREST or
+token shim. The price is that every screen is rebuilt, so **ask first**. An app that must work offline does not fit.
+
+- **Import from the CSV export.** Besides the `.backup`, Lovable exports each table as a CSV: separated by `;`,
+  booleans as `true`/`false`, an empty field for null. Put them in one zip with the uploaded files and let the
+  import read that. Pages or double exports merge by `id`. Check that all tables are there: here `user_roles` was
+  missing, so the admins had to be derived. Refuse a database that already has data, save everything or nothing,
+  and compare the result with the source by value.
+- **With only a `.backup`**, `pg_restore --data-only --schema=public -f - < file` needs no database and prints
+  plain `COPY` blocks that a short script can read (rehearsed with made-up data only).
+- **Names in real data** end in spaces, are email addresses, or are longer than the column. Test the screens with them.
+- **Do not count on the migrations** to rebuild the schema; one column here existed only in the live database.
+- **Prove ported logic against the original.** Run the old TypeScript and the new Python on a few thousand random
+  inputs and explain every difference. Here that found a bug in the original.
+- **Read the old code for bugs before copying its behaviour**, the row-level policies too.
+- **No inline scripts.** Put the JavaScript in one file under `static/`, so the site can have
+  `script-src 'self'`. FastHTML's `Script("...")` and `onclick` do not work then.
+- **The login is Authelia's**: take the user from `Remote-User` and the admin rights from `Remote-Groups`, refuse
+  requests without them, and refuse changes that come from another site (`Sec-Fetch-Site`). Link imported users to
+  their login by name, with a field for the admin where the names differ.
+- **FastHTML fills a handler's parameters from cookies before the form.** A cookie from another site on the same
+  domain can so override a form field. An app without cookies: `header_up -Cookie` in its `reverse_proxy`.
+- **Backup**: as in "Adding server storage" above.
+
+## Checks for every app, from a security review and a simplify pass — tested in a sandbox, not on the real server (lan-party-planner, 2026-12-28)
+
+Run `/security-review` and `/simplify` on every branch **before** calling a pull request ready. The tests and the
+browser run had passed, and the reviews still found all of this:
+
+- **A login cookie or any other cookie on `hopsakee.top` reaches every app there.** An app that does not use
+  cookies should not get them: `header_up -Cookie` in its `reverse_proxy`.
+- **Databases and backups get mode 644 unless a script says otherwise.** Put `umask 077` in the backup script and
+  `chmod 700` on the data folder in the deploy script. Outside the "folder does not exist yet" block, so that an
+  existing folder is corrected too.
+- **A small image file can unpack to over 1 GB of memory.** The limit on the upload size does not stop that. Set a
+  limit on pixels (Pillow: `MAX_IMAGE_PIXELS`; it refuses only above twice the value), shrink before converting,
+  and do it outside the event loop.
+- **Static files without a hash in their name: `Cache-Control: no-cache`.** The browser keeps them and asks whether
+  they changed. A long cache with a version number that someone must raise goes wrong the first time it is forgotten.
+- **Caddy compresses only when asked**: `encode zstd gzip` in the site block. A page of 65 KB became 2.5 KB.
+- **Let the deploy wait for the image's own healthcheck** with `docker compose up --build -d --wait`, instead of a
+  second probe in the script.
+
 ## Verifying a Tier-B port without touching real data
 - VERIFIED (jonkies-tody): an app's whole migration chain can be replayed
   against a throwaway `postgres:15-alpine` container in the sandbox, which
