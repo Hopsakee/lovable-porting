@@ -15,7 +15,6 @@ not live yet.**
   policy let every user approve themselves. The optimizer could put one player in two groups.
 - **"The picture lookup only needs its edge function replaced."** The service it calls (RAWG) now wants an API
   key on every request, and the function sends none. It was dropped.
-
 - **"The export will be a `.backup`."** It came as one CSV per table, so the import was written twice. Ask for the
   export before writing the import.
 
@@ -25,6 +24,10 @@ not live yet.**
    with a fraction was locked. Now everything is rounded when a change is finished, not during a drag.
 2. Testing through the sandbox's proxy: `curl` needs `--noproxy '*'` for localhost, and Chromium must start
    without the proxy variables.
+
+3. The address and the name of the app changed after everything was ready. Now a question at the start.
+4. The security review and the simplify pass came after the merge, so their fixes needed a second round of pull
+   requests. Now a step before the merge.
 
 ## Gotchas discovered
 
@@ -40,7 +43,8 @@ not live yet.**
 
 ## Proposed playbook edits
 
-Applied: "Rewriting an app to FastHTML and SQLite".
+Applied: "Rewriting an app to FastHTML and SQLite", "Checks for every app", and in `prompts/START-A-PORT.md` the
+questions to ask first and the reviews before the merge.
 
 ## Open questions
 
