@@ -39,6 +39,6 @@ live yet.**
 
 Applied: "Rewriting an app to FastHTML and SQLite".
 
-## Open questions for Jelle
+## Open questions
 
 None. To do after going live: add what only showed up on the real server.

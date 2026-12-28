@@ -86,7 +86,7 @@ a different project and is not in the list. This is a real rewrite of the model
 call, not an env swap, and the Dutch-language output quality needs checking
 before cutting over.
 
-**Lan Party Planner is a rewrite, not a Path C port (2026-12-28).** Chosen by Jelle: everything in FastHTML with
+**Lan Party Planner is a rewrite, not a Path C port (2026-12-28).** Everything in FastHTML with
 SQLite through fastlite, and Authelia for the login, with a new group `lanparty` that opens only this app. Sign-up,
 approval and password reset inside the app are gone. See `learnings/lan-party-planner.md`.
 
