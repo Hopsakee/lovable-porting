@@ -2,8 +2,8 @@
 
 Date: 2026-12-28
 Ported by: Claude Code on the web
-Tier: rewrite to Python (FastHTML and SQLite), behind Authelia. **Built and rehearsed with the real export;
-not live yet.**
+Tier: rewrite to Python (FastHTML and SQLite), behind Authelia. **Live since 2026-12-29.** The import was
+rehearsed with the real export in a sandbox.
 
 ## What I assumed that was wrong
 
@@ -48,4 +48,5 @@ questions to ask first and the reviews before the merge.
 
 ## Open questions
 
-None. To do after going live: add what only showed up on the real server.
+None. No problems were reported from the first deploy on the real server. Not confirmed: the import and the first
+backup there.
