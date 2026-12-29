@@ -197,7 +197,7 @@ file) is added next to it. Copy from `keybind`: `api/`, `src/lib/sync.ts`.
   generated secrets included. A step that lives in someone's memory is gone after
   a rebuild.
 
-## Rewriting an app to FastHTML and SQLite — rehearsed in a sandbox, not live yet (lan-party-planner, 2026-12-28)
+## Rewriting an app to FastHTML and SQLite — VERIFIED (lan-party-planner, live 2026-12-29; import and restore only rehearsed in a sandbox)
 
 An alternative to Path C for a small app with few users: one container, one file, no Postgres, PostgREST or
 token shim. The price is that every screen is rebuilt, so **ask first**. An app that must work offline does not fit.
@@ -223,7 +223,7 @@ token shim. The price is that every screen is rebuilt, so **ask first**. An app 
   domain can so override a form field. An app without cookies: `header_up -Cookie` in its `reverse_proxy`.
 - **Backup**: as in "Adding server storage" above.
 
-## Checks for every app, from a security review and a simplify pass — tested in a sandbox, not on the real server (lan-party-planner, 2026-12-28)
+## Checks for every app, from a security review and a simplify pass — tested in a sandbox, in use since 2026-12-29 (lan-party-planner)
 
 Run `/security-review` and `/simplify` on every branch **before** calling a pull request ready. The tests and the
 browser run had passed, and the reviews still found all of this:
